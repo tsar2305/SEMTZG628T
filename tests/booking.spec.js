@@ -159,16 +159,13 @@ test.describe('DataDriven Hotel Booking', () => {
       await page.waitForLoadState('load');
       /**Inbox Page========================================== */
       arry = await email.getInbox();
+      await data.updateExcel(testData, dt.SerialNo, 'Status', 'Fail');
       /**Validate the Contents generated from Booking Site and Extracted from Email Inbox*/
       expect(arry[0]).toBe(dt.PNR);
       expect(arry[1]).toBe(dt.PIN);
       expect(dt.Details).toContain(arry[2]);
-      expect(arry[3]).toBe(dt.Address);
-      if(test.fail()==true){
-        await data.updateExcel(testData, dt.SerialNo, 'Status', 'Fail');
-      }else{
-        await data.updateExcel(testData, dt.SerialNo, 'Status', 'Pass');
-      }
+      expect(arry[3]).toBe(dt.Address);        
+      await data.updateExcel(testData, dt.SerialNo, 'Status', 'Pass');
     })
   }
 });
