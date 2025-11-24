@@ -100,7 +100,8 @@ test.describe('DataDriven Hotel Booking', () => {
       }
       await page.waitForSelector(booking.Nopaymnt);
       await page.click(booking.Nopaymnt);
-      await page.click(booking.NoCredCrd);      
+      if(page.locator(booking.NoCredCrd).isVisible()){
+      await page.click(booking.NoCredCrd);}       
       /**Filter Hotels by review ratings and Price */
       await page.waitForSelector(booking.availablityBtn);
       try {
